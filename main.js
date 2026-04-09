@@ -2,8 +2,7 @@
 
 $(function () {
 
-
-  const API_ENDPOINT = 'data/rates.json';
+  const API_ENDPOINT = 'rates.json';
   const LOAD_DELAY   = 1400; 
   const DAYS_LABEL   = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Today'];
 
@@ -11,7 +10,7 @@ $(function () {
   let currentRoute = null;   
   let searchHistory = [];    
 
- 
+  
   const $form        = $('#search-form');
   const $btnSearch   = $('#btn-search');
   const $btnText     = $btnSearch.find('.btn-text');
@@ -37,7 +36,7 @@ $(function () {
     }
   });
 
- 
+  
   function populateSelects(data) {
     const $origin = $('#origin');
     const $dest   = $('#destination');
@@ -52,7 +51,7 @@ $(function () {
     });
   }
 
- 
+
   $form.on('submit', function (e) {
     e.preventDefault();
     runSearch();
@@ -80,7 +79,6 @@ $(function () {
     const originLabel = $('#origin option:selected').text();
     const destLabel   = $('#destination option:selected').text();
     addToHistory(originLabel, destLabel, origin, dest);
-
 
     simulateAjaxRequest(origin, dest, equipment, weight);
   }
@@ -188,7 +186,7 @@ $(function () {
     };
   }
 
- 
+
   function renderResults(route) {
     $placeholder.hide();
     $results.hide();
@@ -303,6 +301,7 @@ $(function () {
                     fill="#3d5565">$${val.toLocaleString()}</text>`;
     });
 
+    // X-axis day labels
     let labelsHTML = '';
     DAYS_LABEL.forEach(function (label, i) {
       const x = xPos(i);
@@ -423,7 +422,7 @@ $(function () {
     }
   }
 
-
+ 
   function addToHistory(originLabel, destLabel, originCode, destCode) {
     const entry = { label: `${originLabel.split(',')[0]} → ${destLabel.split(',')[0]}`, origin: originCode, dest: destCode };
     searchHistory = $.grep(searchHistory, function (h) { return h.label !== entry.label; });
@@ -445,7 +444,6 @@ $(function () {
     });
   }
 
- 
   function formatDate(str) {
     const d = new Date(str);
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -491,7 +489,7 @@ $(function () {
     </style>
   `);
 
- 
+
   function getEmbeddedFallback() {
     return {
       routes: [
