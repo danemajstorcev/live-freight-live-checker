@@ -1,0 +1,130 @@
+{
+  "routes": [
+    {
+      "id": "CHI-LAX",
+      "origin": "Chicago, IL",
+      "destination": "Los Angeles, CA",
+      "distance_miles": 2018,
+      "transit_days": 3,
+      "market_rate": 3240,
+      "rate_per_mile": 1.61,
+      "week_low": 2950,
+      "week_high": 3540,
+      "trend": "up",
+      "trend_pct": 4.2,
+      "fuel_surcharge": 0.32,
+      "load_availability": 82,
+      "market_condition": "tight",
+      "trend_data": [2780, 2890, 2950, 3040, 3180, 3100, 3240],
+      "loads": [
+        { "broker": "Echo Global", "rate": 3200, "pickup": "2025-01-14", "delivery": "2025-01-17", "equipment": "Dry Van", "availability": 90, "ref": "EGL-44821" },
+        { "broker": "Coyote Logistics", "rate": 3350, "pickup": "2025-01-14", "delivery": "2025-01-17", "equipment": "Dry Van", "availability": 70, "ref": "COY-19034" },
+        { "broker": "CH Robinson", "rate": 3180, "pickup": "2025-01-15", "delivery": "2025-01-18", "equipment": "Dry Van", "availability": 95, "ref": "CHR-87223" },
+        { "broker": "XPO Logistics", "rate": 3420, "pickup": "2025-01-14", "delivery": "2025-01-17", "equipment": "Dry Van", "availability": 55, "ref": "XPO-55901" },
+        { "broker": "Total Quality", "rate": 3100, "pickup": "2025-01-15", "delivery": "2025-01-18", "equipment": "Dry Van", "availability": 100, "ref": "TQL-22018" }
+      ]
+    },
+    {
+      "id": "ATL-NYC",
+      "origin": "Atlanta, GA",
+      "destination": "New York, NY",
+      "distance_miles": 880,
+      "transit_days": 2,
+      "market_rate": 1820,
+      "rate_per_mile": 2.07,
+      "week_low": 1650,
+      "week_high": 2100,
+      "trend": "flat",
+      "trend_pct": 0.8,
+      "fuel_surcharge": 0.29,
+      "load_availability": 65,
+      "market_condition": "balanced",
+      "trend_data": [1740, 1780, 1820, 1800, 1790, 1810, 1820],
+      "loads": [
+        { "broker": "Transplace", "rate": 1790, "pickup": "2025-01-14", "delivery": "2025-01-16", "equipment": "Dry Van", "availability": 80, "ref": "TRP-30122" },
+        { "broker": "GlobalTranz", "rate": 1850, "pickup": "2025-01-14", "delivery": "2025-01-16", "equipment": "Dry Van", "availability": 60, "ref": "GTZ-41882" },
+        { "broker": "Uber Freight", "rate": 1810, "pickup": "2025-01-15", "delivery": "2025-01-17", "equipment": "Dry Van", "availability": 90, "ref": "UBF-77391" },
+        { "broker": "MoLo Solutions", "rate": 1920, "pickup": "2025-01-14", "delivery": "2025-01-16", "equipment": "Dry Van", "availability": 45, "ref": "MLO-18840" }
+      ]
+    },
+    {
+      "id": "DAL-SEA",
+      "origin": "Dallas, TX",
+      "destination": "Seattle, WA",
+      "distance_miles": 2110,
+      "transit_days": 3,
+      "market_rate": 2980,
+      "rate_per_mile": 1.41,
+      "week_low": 2700,
+      "week_high": 3100,
+      "trend": "down",
+      "trend_pct": -2.1,
+      "fuel_surcharge": 0.31,
+      "load_availability": 40,
+      "market_condition": "soft",
+      "trend_data": [3100, 3080, 3040, 3020, 2980, 2960, 2980],
+      "loads": [
+        { "broker": "CH Robinson", "rate": 2950, "pickup": "2025-01-14", "delivery": "2025-01-17", "equipment": "Reefer", "availability": 50, "ref": "CHR-92011" },
+        { "broker": "Convoy", "rate": 2880, "pickup": "2025-01-15", "delivery": "2025-01-18", "equipment": "Reefer", "availability": 75, "ref": "CNV-55018" },
+        { "broker": "Arrive Logistics", "rate": 3050, "pickup": "2025-01-14", "delivery": "2025-01-17", "equipment": "Reefer", "availability": 30, "ref": "ARV-67390" }
+      ]
+    },
+    {
+      "id": "MIA-CHI",
+      "origin": "Miami, FL",
+      "destination": "Chicago, IL",
+      "distance_miles": 1379,
+      "transit_days": 2,
+      "market_rate": 2540,
+      "rate_per_mile": 1.84,
+      "week_low": 2300,
+      "week_high": 2800,
+      "trend": "up",
+      "trend_pct": 6.7,
+      "fuel_surcharge": 0.30,
+      "load_availability": 78,
+      "market_condition": "tight",
+      "trend_data": [2200, 2290, 2380, 2420, 2480, 2510, 2540],
+      "loads": [
+        { "broker": "Echo Global", "rate": 2500, "pickup": "2025-01-14", "delivery": "2025-01-16", "equipment": "Flatbed", "availability": 85, "ref": "EGL-38821" },
+        { "broker": "Coyote Logistics", "rate": 2620, "pickup": "2025-01-14", "delivery": "2025-01-16", "equipment": "Flatbed", "availability": 65, "ref": "COY-28801" },
+        { "broker": "Freight Quote", "rate": 2480, "pickup": "2025-01-15", "delivery": "2025-01-17", "equipment": "Flatbed", "availability": 95, "ref": "FRQ-10029" }
+      ]
+    },
+    {
+      "id": "DEN-HOU",
+      "origin": "Denver, CO",
+      "destination": "Houston, TX",
+      "distance_miles": 1020,
+      "transit_days": 2,
+      "market_rate": 1650,
+      "rate_per_mile": 1.62,
+      "week_low": 1480,
+      "week_high": 1820,
+      "trend": "flat",
+      "trend_pct": -0.3,
+      "fuel_surcharge": 0.28,
+      "load_availability": 55,
+      "market_condition": "balanced",
+      "trend_data": [1600, 1620, 1640, 1680, 1660, 1640, 1650],
+      "loads": [
+        { "broker": "Landstar", "rate": 1630, "pickup": "2025-01-14", "delivery": "2025-01-16", "equipment": "Dry Van", "availability": 70, "ref": "LND-44219" },
+        { "broker": "TQL", "rate": 1700, "pickup": "2025-01-14", "delivery": "2025-01-16", "equipment": "Dry Van", "availability": 50, "ref": "TQL-88104" },
+        { "broker": "XPO Logistics", "rate": 1620, "pickup": "2025-01-15", "delivery": "2025-01-17", "equipment": "Dry Van", "availability": 90, "ref": "XPO-61140" }
+      ]
+    }
+  ],
+  "equipment_types": ["Dry Van", "Reefer", "Flatbed", "Step Deck", "Tanker"],
+  "major_markets": [
+    { "city": "Chicago", "state": "IL", "code": "CHI" },
+    { "city": "Los Angeles", "state": "CA", "code": "LAX" },
+    { "city": "Atlanta", "state": "GA", "code": "ATL" },
+    { "city": "Dallas", "state": "TX", "code": "DAL" },
+    { "city": "New York", "state": "NY", "code": "NYC" },
+    { "city": "Miami", "state": "FL", "code": "MIA" },
+    { "city": "Seattle", "state": "WA", "code": "SEA" },
+    { "city": "Denver", "state": "CO", "code": "DEN" },
+    { "city": "Houston", "state": "TX", "code": "HOU" },
+    { "city": "Phoenix", "state": "AZ", "code": "PHX" }
+  ]
+}

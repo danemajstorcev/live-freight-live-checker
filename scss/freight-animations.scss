@@ -1,0 +1,66 @@
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px $green; }
+  50%       { opacity: 0.5; box-shadow: 0 0 2px $green; }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes fillArea {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.stat-card {
+  opacity: 0;
+  animation: fadeSlideUp 0.35s $ease-out both;
+
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 0.07}s;
+    }
+  }
+}
+
+.loads-table tr {
+  opacity: 0;
+  animation: fadeSlideUp 0.3s $ease-out both;
+
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{0.2 + ($i - 1) * 0.05}s;
+    }
+  }
+}
+
+.chart-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 1.2s $ease-out 0.3s both;
+}
+
+.chart-area {
+  animation: fillArea 0.8s $ease-out 0.5s both;
+}

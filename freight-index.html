@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreightPulse — Live Rate Checker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/freight-main.css" />
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <header class="masthead">
+    <div class="masthead__brand">
+      <div class="masthead__icon">⬡</div>
+      <div>
+        <div class="masthead__title">FreightPulse</div>
+        <div class="masthead__sub">Live Rate Intelligence</div>
+      </div>
+    </div>
+
+    <div class="masthead__status">
+      <span class="status-dot"></span>
+      Market data · Updated just now
+    </div>
+  </header>
+
+  <div class="main-grid">
+
+
+    <aside class="search-panel">
+      <div class="search-panel__header">
+        <div class="search-panel__title">Rate Query</div>
+        <div class="search-panel__desc">Enter lane details to pull live market data</div>
+      </div>
+
+      <form id="search-form" novalidate>
+        <div class="field-group">
+
+         
+          <div class="field">
+            <label class="field__label" for="origin">
+              Origin Market <span class="field__required">*</span>
+            </label>
+            <div class="field__select-wrap">
+              <select class="field__select" id="origin" name="origin">
+                <option value="">Select city…</option>
+              </select>
+            </div>
+            <span class="field__error" style="display:none;font-size:0.62rem;color:#e05252;margin-top:3px;"></span>
+          </div>
+
+          <div class="route-divider">→</div>
+
+          <div class="field">
+            <label class="field__label" for="destination">
+              Destination <span class="field__required">*</span>
+            </label>
+            <div class="field__select-wrap">
+              <select class="field__select" id="destination" name="destination">
+                <option value="">Select city…</option>
+              </select>
+            </div>
+            <span class="field__error" style="display:none;font-size:0.62rem;color:#e05252;margin-top:3px;"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="equipment">Equipment</label>
+              <div class="field__select-wrap">
+                <select class="field__select" id="equipment" name="equipment">
+                  <option value="">Any type</option>
+                  <option value="Dry Van">Dry Van</option>
+                  <option value="Reefer">Reefer</option>
+                  <option value="Flatbed">Flatbed</option>
+                  <option value="Step Deck">Step Deck</option>
+                  <option value="Tanker">Tanker</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="weight">Weight (lbs)</label>
+              <input
+                type="number"
+                class="field__input"
+                id="weight"
+                name="weight"
+                placeholder="e.g. 42000"
+                min="1000"
+                max="80000"
+              />
+            </div>
+          </div>
+
+
+        <button type="submit" class="btn-search" id="btn-search">
+          <div class="btn-spinner"></div>
+          <span class="btn-text">Check Rates</span>
+        </button>
+
+      </form>
+
+      <div class="recent-searches">
+        <div class="recent-label">Recent</div>
+        <div class="chips" id="recent-chips">
+          <span style="font-size:0.62rem;color:#3d5565;font-family:monospace">No searches yet</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="results-col">
+
+      <div id="skeleton-panel" class="skeleton-panel">
+        <div class="sk-card">
+          <div class="sk-header">
+            <div style="flex:1">
+              <div class="sk-block sk-block--lg sk-block--half" style="margin-bottom:8px"></div>
+              <div class="sk-block sk-block--sm"></div>
+            </div>
+            <div class="sk-block" style="width:80px;height:22px"></div>
+          </div>
+        </div>
+
+        <div class="sk-card">
+          <div class="sk-stat-row">
+            <div class="sk-stat">
+              <div class="sk-block sk-block--sm sk-block--half"></div>
+              <div class="sk-block sk-block--lg sk-block--full"></div>
+              <div class="sk-block sk-block--sm sk-block--third"></div>
+            </div>
+            <div class="sk-stat">
+              <div class="sk-block sk-block--sm sk-block--half"></div>
+              <div class="sk-block sk-block--lg sk-block--full"></div>
+              <div class="sk-block sk-block--sm sk-block--third"></div>
+            </div>
+            <div class="sk-stat">
+              <div class="sk-block sk-block--sm sk-block--half"></div>
+              <div class="sk-block sk-block--lg sk-block--full"></div>
+              <div class="sk-block sk-block--sm sk-block--third"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sk-card">
+          <div class="sk-block sk-block--sm sk-block--third" style="margin-bottom:16px"></div>
+          <div class="sk-chart"></div>
+        </div>
+
+        <div class="sk-card">
+          <div class="sk-block sk-block--sm sk-block--half" style="margin-bottom:16px"></div>
+          <div class="sk-table-row">
+            <div class="sk-block" style="width:120px;height:12px"></div>
+            <div class="sk-block" style="width:60px;height:12px"></div>
+            <div class="sk-block" style="width:80px;height:12px"></div>
+          </div>
+          <div class="sk-table-row">
+            <div class="sk-block" style="width:100px;height:12px"></div>
+            <div class="sk-block" style="width:60px;height:12px"></div>
+            <div class="sk-block" style="width:80px;height:12px"></div>
+          </div>
+          <div class="sk-table-row">
+            <div class="sk-block" style="width:110px;height:12px"></div>
+            <div class="sk-block" style="width:60px;height:12px"></div>
+            <div class="sk-block" style="width:80px;height:12px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="results-panel" class="results-panel">
+
+        <div class="route-header">
+          <div>
+            <div class="route-header__route">
+              <span class="route-header__city" id="route-origin">—</span>
+              <span class="route-header__arrow">→</span>
+              <span class="route-header__city" id="route-dest">—</span>
+            </div>
+            <div class="route-header__meta" id="route-meta"></div>
+          </div>
+          <div class="route-header__badges">
+            <span class="badge badge--dim" id="route-equip-badge">Dry Van</span>
+            <span class="badge badge--amber" id="route-market-badge">—</span>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card stat-card--featured">
+            <div class="stat-card__label">Market Rate</div>
+            <div class="stat-card__value"><sup>$</sup><span id="stat-rate">—</span></div>
+            <div class="stat-card__delta" id="stat-rate-delta"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Rate / Mile</div>
+            <div class="stat-card__value" id="stat-rpm">—</div>
+            <div class="stat-card__delta flat">— All-in est.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Week Range</div>
+            <div class="stat-card__value" style="font-size:1rem;margin-top:4px" id="stat-range">—</div>
+            <div class="stat-card__delta flat">— Low / High</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Load Availability</div>
+            <div class="stat-card__value" id="stat-avail">—</div>
+            <div class="stat-card__delta" id="stat-avail-delta"></div>
+          </div>
+        </div>
+
+       
+        <div class="chart-card">
+          <div class="chart-card__header">
+            <div class="chart-card__title">7-Day Rate Trend</div>
+            <div class="chart-card__period">
+              <button class="period-btn active">7D</button>
+              <button class="period-btn">30D</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="rate-chart" viewBox="0 0 600 140" preserveAspectRatio="none"></svg>
+            <div class="chart-tooltip" id="chart-tooltip"></div>
+          </div>
+        </div>
+
+    
+        <div class="loads-card">
+          <div class="loads-card__header">
+            <div class="loads-card__title">Available Loads</div>
+            <div class="loads-card__count" id="loads-count">—</div>
+          </div>
+          <table class="loads-table">
+            <thead>
+              <tr>
+                <th>Broker</th>
+                <th>Rate</th>
+                <th>Equip.</th>
+                <th>Pickup</th>
+                <th>Avail.</th>
+                <th>Ref #</th>
+              </tr>
+            </thead>
+            <tbody id="loads-tbody">
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    
+      <div id="results-placeholder" class="results-placeholder">
+        <div class="placeholder-icon">◈</div>
+        <div class="placeholder-title">Enter a lane to pull rates</div>
+        <div class="placeholder-sub">Select an origin and destination market to view live rate data, trend charts, and available loads.</div>
+      </div>
+
+    </main>
+
+  </div>
+
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+        crossorigin="anonymous"></script>
+
+
+<script src="js/freight-main.js"></script>
+
+</body>
+</html>
